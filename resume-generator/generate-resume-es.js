@@ -17,7 +17,8 @@ const COLOR = {
 const FONT_HEAD = "Georgia";
 const FONT_BODY = "Calibri";
 
-const RIGHT_TAB = TabStopPosition.MAX;
+// Letter (12240 twips) minus 720 left + 720 right margins: dates sit on the right margin.
+const RIGHT_TAB = 10800;
 
 function sectionHeading(text) {
   return new Paragraph({
@@ -39,12 +40,8 @@ function sectionHeading(text) {
   });
 }
 
-function fixHyphens(text) {
-  return text.replace(/([a-zA-Z])-([a-zA-Z])/g, "$1‑$2");
-}
-
 function bodyRun(text, opts = {}) {
-  return new TextRun({ text: fixHyphens(text), font: FONT_BODY, size: 21, color: COLOR.inkSoft, ...opts });
+  return new TextRun({ text, font: FONT_BODY, size: 21, color: COLOR.inkSoft, ...opts });
 }
 
 function summaryParagraph(text) {
@@ -141,6 +138,7 @@ const doc = new Document({
     {
       properties: {
         page: {
+          size: { width: 12240, height: 15840 }, // US Letter
           margin: { top: 720, bottom: 720, left: 720, right: 720 },
         },
       },
@@ -179,7 +177,7 @@ const doc = new Document({
         // PERFIL PROFESIONAL
         sectionHeading("Perfil Profesional"),
         summaryParagraph(
-          "Ingeniera de Sistemas con 12 años de experiencia en sistemas de TI y calidad en el sector público de Colombia, en soporte de aplicaciones, calidad de software, requisitos de negocio, mejora de procesos y sistemas empresariales. Experta en traducir necesidades operativas en requisitos documentados, flujos de trabajo, escenarios de prueba y soluciones tecnológicas dentro de entornos ISO 9001. Fundadora y Product Owner de AppointSuite, donde lidera el análisis de negocio, el diseño funcional, las pruebas, la implementación, el onboarding de clientes y la mejora continua de una plataforma de CRM y gestión de servicios en producción. Completó un Diploma en Programación de Computadores en Canadá en 2026."
+          "Ingeniera de Sistemas con 12 años de experiencia en sistemas de TI y calidad en el sector público de Colombia, en soporte de aplicaciones, calidad de software, requisitos de negocio, mejora de procesos y sistemas empresariales. Con experiencia en traducir necesidades operativas en requisitos documentados, flujos de trabajo, escenarios de prueba y soluciones tecnológicas dentro de entornos ISO 9001. Fundadora y Product Owner de AppointSuite, donde lidero el análisis de negocio, el diseño funcional, las pruebas, la implementación, el onboarding de clientes y la mejora continua de una plataforma de CRM y gestión de servicios en producción. Completé un Diploma en Programación de Computadores en Canadá en 2026."
         ),
 
         // CUALIFICACIONES TECNICAS
@@ -235,12 +233,12 @@ const doc = new Document({
         // EDUCACION
         sectionHeading("Educación"),
         eduBullet("Diploma en Programación de Computadores — Stratford Career Institute, Canadá — Agosto 2026"),
+        eduBullet("Especialización en Contratación Estatal — Universidad de Medellín, Colombia — 2017"),
         eduBullet("Ingeniería de Sistemas — Universidad Antonio Nariño, Colombia — 2008"),
         eduBullet("Tecnóloga en Sistematización de Datos — Universidad Antonio Nariño, Colombia — 2005"),
 
         // FORMACION ADICIONAL
         sectionHeading("Formación Adicional"),
-        eduBullet("Especialización en Contratación Estatal — Universidad de Medellín, Colombia — 2017"),
         eduBullet("Sistemas de Gestión de Calidad y Calidad en el Desarrollo de Software | Gestión de Riesgos ISO 31000 | Fundamentos de SQL"),
         eduBullet("Inglés como Segunda Lengua, en curso"),
 

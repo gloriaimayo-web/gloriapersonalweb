@@ -17,7 +17,8 @@ const COLOR = {
 const FONT_HEAD = "Georgia";
 const FONT_BODY = "Calibri";
 
-const RIGHT_TAB = TabStopPosition.MAX;
+// Letter (12240 twips) minus 720 left + 720 right margins: dates sit on the right margin.
+const RIGHT_TAB = 10800;
 
 function sectionHeading(text) {
   return new Paragraph({
@@ -39,12 +40,8 @@ function sectionHeading(text) {
   });
 }
 
-function fixHyphens(text) {
-  return text.replace(/([a-zA-Z])-([a-zA-Z])/g, "$1‑$2");
-}
-
 function bodyRun(text, opts = {}) {
-  return new TextRun({ text: fixHyphens(text), font: FONT_BODY, size: 21, color: COLOR.inkSoft, ...opts });
+  return new TextRun({ text, font: FONT_BODY, size: 21, color: COLOR.inkSoft, ...opts });
 }
 
 function summaryParagraph(text) {
@@ -141,6 +138,7 @@ const doc = new Document({
     {
       properties: {
         page: {
+          size: { width: 12240, height: 15840 }, // US Letter
           margin: { top: 720, bottom: 720, left: 720, right: 720 },
         },
       },
@@ -216,9 +214,9 @@ const doc = new Document({
         ...jobBlock(
           "University Professional — IT Systems & Quality — Government of Antioquia",
           "2008 – 2020",
-          "Medellin, Colombia",
+          "Medellín, Colombia",
           [
-            "Administered and supported ISOlucion, the institutional ISO 9001 quality-management platform, including version implementation, end-user support, annual software planning, and vendor coordination.",
+            "Administered and supported ISOlución, the institutional ISO 9001 quality-management platform, including version implementation, end-user support, annual software planning, and vendor coordination.",
             "Performed functional and quality testing on institutional platforms; documented QA activities and non-conformities and followed corrective actions through resolution.",
             "Gathered requirements and supervised third-party development of SIVICO, a mobile revenue-surveillance and control system.",
             "Planned and supervised procurement of Microsoft, Adobe, and network-security software and supported institutional end users.",
@@ -228,19 +226,19 @@ const doc = new Document({
         ...jobBlock(
           "Data Management Contractor | IDEA (Instituto para el Desarrollo de Antioquia)",
           "2008",
-          "Medellin, Colombia",
+          "Medellín, Colombia",
           ["Maintained and updated records within an institutional quality-management database, supporting data accuracy and traceability for quality processes."]
         ),
 
         // EDUCATION
         sectionHeading("Education"),
         eduBullet("Diploma in Computer Programming — Stratford Career Institute, Canada — August 2026"),
+        eduBullet("Specialization in State Contracting — Universidad de Medellín, Colombia — 2017"),
         eduBullet("Systems Engineering Degree — Universidad Antonio Nariño, Colombia — 2008"),
         eduBullet("Technologist in Data Systematization — Universidad Antonio Nariño, Colombia — 2005"),
 
         // ADDITIONAL EDUCATION AND TRAINING
         sectionHeading("Additional Education and Training"),
-        eduBullet("Specialization in State Contracting — Universidad de Medellín, Colombia — 2017"),
         eduBullet("Quality Management Systems and Quality in Software Development | ISO 31000 Risk Management | SQL Fundamentals"),
         eduBullet("English as a Second Language, ongoing"),
 
