@@ -149,7 +149,7 @@ const doc = new Document({
         new Paragraph({
           spacing: { after: 40 },
           children: [
-            new TextRun({ text: "Gloria Mayo", font: FONT_HEAD, bold: true, size: 44, color: COLOR.wineDeep }),
+            new TextRun({ text: "Gloria Ivone Mayo Arango", font: FONT_HEAD, bold: true, size: 44, color: COLOR.wineDeep }),
           ],
         }),
         // ROLE LINE
@@ -170,7 +170,7 @@ const doc = new Document({
         new Paragraph({
           spacing: { after: 180 },
           children: [
-            bodyRun("Woodbridge, ON  ·  +1 437-677-9018  ·  givone@hotmail.com  ·  linkedin.com/in/gloriamayo  ·  gloriamayo.com", {
+            new TextRun({ text: "Vaughan, ON, Canada  ·  +1 437-677-9018  ·  givone@hotmail.com  ·  linkedin.com/in/gloria-mayo-10835a1a  ·  gloriamayo.com", font: FONT_BODY,
               size: 19, color: COLOR.inkFaint,
             }),
           ],
@@ -179,7 +179,7 @@ const doc = new Document({
         // PROFESSIONAL SUMMARY
         sectionHeading("Professional Summary"),
         summaryParagraph(
-          "Systems Engineer with 15+ years of experience across application support, software quality, business requirements, process improvement and enterprise systems. Experienced in translating operational needs into documented requirements, workflows, testing scenarios and technology solutions within ISO 9001 environments. Founder and Product Owner of AppointSuite, where I lead business analysis, functional design, testing, implementation, client onboarding and continuous improvement of a live CRM and service-management platform. Completed a Canadian Diploma in Computer Programming in 2026."
+          "Systems Engineer with 12 years in IT systems and quality in Colombia's public sector, across application support, software quality, business requirements, process improvement and enterprise systems. Experienced in translating operational needs into documented requirements, workflows, testing scenarios and technology solutions within ISO 9001 environments. Founder and Product Owner of AppointSuite, where I lead business analysis, functional design, testing, implementation, client onboarding and continuous improvement of a live CRM and service-management platform. Completed a Canadian Diploma in Computer Programming in 2026."
         ),
 
         // TECHNICAL QUALIFICATIONS
@@ -232,13 +232,6 @@ const doc = new Document({
           ["Maintained and updated records within an institutional quality-management database, supporting data accuracy and traceability for quality processes."]
         ),
 
-        ...jobBlock(
-          "Administrative and Technical Support Roles — Early Career",
-          "1989 – 2007",
-          "Medellin, Colombia",
-          ["Progressed through administrative management, software sales, and technical help-desk roles, including user support at Empresas Publicas de Medellin and sales leadership at Standard Systems."]
-        ),
-
         // EDUCATION
         sectionHeading("Education"),
         eduBullet("Diploma in Computer Programming — Stratford Career Institute, Canada — August 2026"),
@@ -248,7 +241,6 @@ const doc = new Document({
         // ADDITIONAL EDUCATION AND TRAINING
         sectionHeading("Additional Education and Training"),
         eduBullet("Specialization in State Contracting — Universidad de Medellín, Colombia — 2017"),
-        eduBullet("Microsoft Dynamics 365 Sales Functional Consultant (MB-210) — In Progress"),
         eduBullet("Quality Management Systems and Quality in Software Development | ISO 31000 Risk Management | SQL Fundamentals"),
         eduBullet("English as a Second Language, ongoing"),
 

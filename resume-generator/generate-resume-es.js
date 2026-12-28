@@ -149,7 +149,7 @@ const doc = new Document({
         new Paragraph({
           spacing: { after: 40 },
           children: [
-            new TextRun({ text: "Gloria Mayo", font: FONT_HEAD, bold: true, size: 44, color: COLOR.wineDeep }),
+            new TextRun({ text: "Gloria Ivone Mayo Arango", font: FONT_HEAD, bold: true, size: 44, color: COLOR.wineDeep }),
           ],
         }),
         // LINEA DE ROL
@@ -170,7 +170,7 @@ const doc = new Document({
         new Paragraph({
           spacing: { after: 180 },
           children: [
-            bodyRun("Woodbridge, ON  ·  +1 437-677-9018  ·  givone@hotmail.com  ·  linkedin.com/in/gloriamayo  ·  gloriamayo.com", {
+            new TextRun({ text: "Vaughan, ON, Canadá  ·  +1 437-677-9018  ·  givone@hotmail.com  ·  linkedin.com/in/gloria-mayo-10835a1a  ·  gloriamayo.com", font: FONT_BODY,
               size: 19, color: COLOR.inkFaint,
             }),
           ],
@@ -179,7 +179,7 @@ const doc = new Document({
         // PERFIL PROFESIONAL
         sectionHeading("Perfil Profesional"),
         summaryParagraph(
-          "Ingeniera de Sistemas con más de 15 años de experiencia en soporte de aplicaciones, calidad de software, requisitos de negocio, mejora de procesos y sistemas empresariales. Experta en traducir necesidades operativas en requisitos documentados, flujos de trabajo, escenarios de prueba y soluciones tecnológicas dentro de entornos ISO 9001. Fundadora y Product Owner de AppointSuite, donde lidera el análisis de negocio, el diseño funcional, las pruebas, la implementación, el onboarding de clientes y la mejora continua de una plataforma de CRM y gestión de servicios en producción. Completó un Diploma en Programación de Computadores en Canadá en 2026."
+          "Ingeniera de Sistemas con 12 años de experiencia en sistemas de TI y calidad en el sector público de Colombia, en soporte de aplicaciones, calidad de software, requisitos de negocio, mejora de procesos y sistemas empresariales. Experta en traducir necesidades operativas en requisitos documentados, flujos de trabajo, escenarios de prueba y soluciones tecnológicas dentro de entornos ISO 9001. Fundadora y Product Owner de AppointSuite, donde lidera el análisis de negocio, el diseño funcional, las pruebas, la implementación, el onboarding de clientes y la mejora continua de una plataforma de CRM y gestión de servicios en producción. Completó un Diploma en Programación de Computadores en Canadá en 2026."
         ),
 
         // CUALIFICACIONES TECNICAS
@@ -214,7 +214,7 @@ const doc = new Document({
         ),
 
         ...jobBlock(
-          "Profesional Universitario — Sistemas y Calidad — Gobernación de Antioquia",
+          "Profesional Universitaria — Sistemas de TI y Calidad — Gobernación de Antioquia",
           "2008 – 2020",
           "Medellín, Colombia",
           [
@@ -232,13 +232,6 @@ const doc = new Document({
           ["Mantuve y actualicé registros dentro de una base de datos institucional de gestión de calidad, apoyando la exactitud de los datos y la trazabilidad de los procesos de calidad."]
         ),
 
-        ...jobBlock(
-          "Roles Administrativos y de Soporte Técnico — Inicios de Carrera",
-          "1989 – 2007",
-          "Medellín, Colombia",
-          ["Avancé por roles de gestión administrativa, ventas de software y soporte técnico (help desk), incluyendo soporte a usuarios en Empresas Públicas de Medellín y liderazgo de ventas en Standard Systems."]
-        ),
-
         // EDUCACION
         sectionHeading("Educación"),
         eduBullet("Diploma en Programación de Computadores — Stratford Career Institute, Canadá — Agosto 2026"),
@@ -248,7 +241,6 @@ const doc = new Document({
         // FORMACION ADICIONAL
         sectionHeading("Formación Adicional"),
         eduBullet("Especialización en Contratación Estatal — Universidad de Medellín, Colombia — 2017"),
-        eduBullet("Microsoft Dynamics 365 Sales Functional Consultant (MB-210) — En curso"),
         eduBullet("Sistemas de Gestión de Calidad y Calidad en el Desarrollo de Software | Gestión de Riesgos ISO 31000 | Fundamentos de SQL"),
         eduBullet("Inglés como Segunda Lengua, en curso"),
 
